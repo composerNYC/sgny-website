@@ -1,0 +1,33 @@
+{
+  "subject": "🔵 Weekly Schedule (November 23, 2026)",
+  "previewText": "Please take a look at our schedule for this week (November 23, 2026)",
+  "intro": "Happy Thanksgiving! There will be no Book Club on Wednesday, November 25, and SGNY will be closed on Thursday, November 26, and Sunday, November 29, so that everyone can celebrate with family and friends.",
+  "closed": {
+    "Wednesday": "<strong>No Book Club this week, for Thanksgiving.</strong>",
+    "Thursday": "<strong>Closed for Thanksgiving.</strong>",
+    "Sunday": "<strong>Closed for the Thanksgiving holiday.</strong>"
+  },
+  "events": [],
+  "books": [
+    "posthumous-works",
+    "prism-of-grief"
+  ],
+  "more": [
+    "revue-spirite",
+    "learning-platform",
+    "podcast",
+    "be-my-hope"
+  ],
+  "videos": [
+    {
+      "title": "The Spirits' Book: Introduction, Items XIV, XV, XVI and XVII",
+      "url": "https://www.youtube.com/watch?v=ZudXknia_q0"
+    }
+  ],
+  "uploaded": {
+    "al-turri-empty-lives.png:705644": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/90be0adc-b404-4dd2-231e-725e7e7be388.png",
+      "width": 520
+    }
+  }
+}
