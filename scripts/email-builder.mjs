@@ -81,6 +81,7 @@ export async function sundayFor(week) {
   d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
   const nth = Math.ceil(d.getDate() / 7);
   const base = { date: fmtDate(d), shortDate: `${MONTHS[d.getMonth()]} ${d.getDate()}`, nth };
+  if (week.closed?.Sunday) return { ...base, none: true, closed: week.closed.Sunday };
   if (week.sunday === 'none') return { ...base, none: true };
   if (week.sunday) {
     if (typeof week.sunday !== 'object' || !week.sunday.title || !week.sunday.text) fail('"sunday" must be "none" or have both a "title" and a "text".');
@@ -334,12 +335,19 @@ const dayBox = (name, rows) => `
     ${rows.join('')}
   </table>`;
 
+// A day the center is closed (e.g. a holiday), shown in place of that day's sessions.
+const closedRow = (text) => `
+  <tr><td style="padding:14px 18px;border-top:1px solid ${C.line};font-family:${SANS};font-size:15px;line-height:1.55;color:${C.ink};">${formatText(text)}</td></tr>`;
+
 async function schedule(week, S, sunday) {
   const all = (await websiteSessions()).filter((s) => !/closed/i.test(s.audience || '') && s.day !== 'Sunday');
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const boxes = days.map((d) => [d, all.filter((s) => s.day === d)]).filter(([, l]) => l.length)
-    .map(([d, l]) => dayBox(d, l.map((s) => session(s, S))));
-  if (!sunday.none) boxes.push(dayBox(`Sunday, ${sunday.shortDate}`, [session({ ...sunday.session, day: 'Sunday' }, S)]));
+  const closed = week.closed || {};
+  for (const d of Object.keys(closed)) if (![...days, 'Sunday'].includes(d)) fail(`"closed" has an unknown day "${d}". Use Monday … Sunday.`);
+  const boxes = days.map((d) => [d, all.filter((s) => s.day === d)]).filter(([d, l]) => l.length || closed[d])
+    .map(([d, l]) => dayBox(d, closed[d] ? [closedRow(closed[d])] : l.map((s) => session(s, S))));
+  if (sunday.closed) boxes.push(dayBox(`Sunday, ${sunday.shortDate}`, [closedRow(sunday.closed)]));
+  else if (!sunday.none) boxes.push(dayBox(`Sunday, ${sunday.shortDate}`, [session({ ...sunday.session, day: 'Sunday' }, S)]));
   return section(`
   ${eyebrow('Join us', C.soft, 'center')}
   ${h2('This week at SGNY', 'center')}
