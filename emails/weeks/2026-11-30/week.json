@@ -1,0 +1,27 @@
+{
+  "subject": "🔵 Weekly Schedule (November 30, 2026)",
+  "previewText": "Please take a look at our schedule for this week (November 30, 2026)",
+  "events": [],
+  "books": [
+    "posthumous-works",
+    "prism-of-grief"
+  ],
+  "more": [
+    "revue-spirite",
+    "learning-platform",
+    "podcast",
+    "be-my-hope"
+  ],
+  "videos": [
+    {
+      "title": "The Spirits' Book: Introduction, Items XIV, XV, XVI and XVII",
+      "url": "https://www.youtube.com/watch?v=ZudXknia_q0"
+    }
+  ],
+  "sunday": {
+    "title": "Study Group: Sex and Destiny, Chapter 2",
+    "text": "Reading and discussion of Spiritism, held online.",
+    "time": "11:00 AM – 12:30 PM",
+    "mode": "online"
+  }
+}
