@@ -1,0 +1,49 @@
+{
+  "kind": "appeal",
+  "subject": "Today is GivingTuesday: help keep SGNY's doors open",
+  "previewText": "Every gift, of any size, helps keep our doors open to everyone who seeks comfort and understanding.",
+  "hero": {
+    "eyebrow": "GivingTuesday · December 1, 2026",
+    "title": "Will you help keep our doors open?",
+    "text": "Today is GivingTuesday, a worldwide day of generosity. For 25 years, SGNY has opened its doors to everyone, in person in Manhattan and online. Your gift today helps keep them open.",
+    "button": {
+      "label": "Donate today",
+      "url": "https://sgny.org/donations/"
+    }
+  },
+  "body": [
+    {
+      "align": "left",
+      "text": "Dear friend,\n\nSince 2001, the Spiritist Group of New York has welcomed everyone who comes looking for comfort, understanding and hope: in our study groups, public meetings, prayer and passes, and individual spiritual counseling, in person in Manhattan and online.\n\nLike Spiritism itself, all of this is always offered free of charge. Our volunteers give their time, and your donations help with the costs of keeping our center open and our online meetings running, so that we can continue to welcome all who come to us."
+    },
+    {
+      "label": "Your gift helps",
+      "title": "Keep our doors open",
+      "text": "• Keep our center at 939 Eighth Avenue open for study, prayer and passes\n• Keep our online meetings running for people near and far\n• Welcome everyone who comes to us in search of comfort and understanding"
+    },
+    {
+      "button": {
+        "label": "Donate today",
+        "url": "https://sgny.org/donations/"
+      }
+    },
+    {
+      "label": "Three easy ways to give",
+      "title": "Choose what works for you",
+      "text": "<strong>Online:</strong> through PayPal on our <a href=\"https://sgny.org/donations/\">donations page</a>.\n<strong>Zelle:</strong> send to sab-books@sgny.org.\n<strong>By mail:</strong> a check to Spiritist Group of New York, 939 Eighth Avenue, Suite 409, New York, NY 10019."
+    },
+    {
+      "label": "For your records",
+      "title": "Your gift is tax-deductible",
+      "text": "SGNY is a 501(c)(3) non-profit organization, so your donation is tax-deductible to the extent allowed by law. We will email you a receipt for your IRS tax records. If you give by Zelle or by check, please include your name and email address so we can send it to you."
+    },
+    {
+      "align": "left",
+      "text": "Any amount makes a difference, and a monthly gift helps us plan ahead with confidence. Thank you for being part of our community.\n\nWith gratitude,\n<strong>The Spiritist Group of New York</strong>"
+    }
+  ],
+  "quote": {
+    "text": "Without charity there is no salvation.",
+    "by": "Allan Kardec · The Gospel According to Spiritism"
+  }
+}

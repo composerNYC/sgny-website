@@ -282,8 +282,11 @@ switch (cmd) {
   case 'new': {
     // A fresh, empty DRAFT with last email's audience and sender. Unlike "copy", it isn't tied to the
     // old drag-and-drop template (Mailchimp re-applies that template over any content we put in).
+    // Weekly emails end with their date; one-off emails (e.g. an appeal) may have any subject.
     const subject = [id, ...rest].join(' ').trim();
-    if (!subject || !/\(([A-Z][a-z]+ \d{1,2}, \d{4})\)\s*$/.test(subject)) fail('Usage: new "🔵 Weekly Schedule (November 16, 2026)"');
+    if (!subject) fail('Usage: new "🔵 Weekly Schedule (November 16, 2026)"');
+    if (WEEKLY.test(subject) && !/\(([A-Z][a-z]+ \d{1,2}, \d{4})\)\s*$/.test(subject)) fail('A weekly email\'s subject must end with its date, e.g. "🔵 Weekly Schedule (November 16, 2026)".');
+    const dated = subject.match(/\(([^)]+)\)\s*$/);
     const prev = await lastSent();
     if (!prev) fail('No sent email found to take the audience and sender from.');
     if (prev.recipients.list_name !== AUDIENCE) fail(`The last sent email went to "${prev.recipients.list_name}", not "${AUDIENCE}". Stop and check with the user.`);
@@ -294,7 +297,7 @@ switch (cmd) {
       type: 'regular',
       recipients,
       // inline_css off: the built email already has its styles inline; re-inlining would bloat it past Gmail's limit.
-      settings: { subject_line: subject, title: subject.replace(/^[^\p{L}\p{N}]+/u, '').trim(), preview_text: s.preview_text?.replace(/\([^)]*\)/, subject.match(/\(([^)]+)\)\s*$/)[0].trim()) || '', from_name: s.from_name, reply_to: s.reply_to, inline_css: false },
+      settings: { subject_line: subject, title: subject.replace(/^[^\p{L}\p{N}]+/u, '').trim(), preview_text: (dated ? s.preview_text?.replace(/\([^)]*\)/, dated[0].trim()) : '') || '', from_name: s.from_name, reply_to: s.reply_to, inline_css: false },
       tracking: { opens: prev.tracking.opens, html_clicks: prev.tracking.html_clicks, text_clicks: prev.tracking.text_clicks },
     });
     console.log('✓ New empty DRAFT created — nothing was sent. Next: fill it.\n');

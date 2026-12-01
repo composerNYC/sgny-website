@@ -260,10 +260,25 @@ function hero(week, S) {
 </td></tr>`;
 }
 
-// One item of "Happening soon": a flyer (image + caption), a card (title/text/buttons), or a short note.
+// The banner of an appeal email: week.hero = { eyebrow, title, text, button: { label, url } }.
+function appealHero(week) {
+  const h = week.hero || fail('An appeal email needs a "hero" with a "title".');
+  if (!h.title) fail('The appeal "hero" needs a "title".');
+  return `
+<tr><td class="pad" bgcolor="${C.brand}" style="background-color:${C.brand};background-image:linear-gradient(180deg,#0097d8 0%,#2d368f 100%);padding:44px 40px 40px;">
+  ${h.eyebrow ? eyebrow(esc(h.eyebrow), '#f0c66a') : ''}
+  <div style="font-family:${SERIF};font-size:34px;line-height:1.15;font-weight:600;color:#ffffff;margin:0 0 14px;">${esc(h.title)}</div>
+  ${h.text ? `<div style="font-family:${SANS};font-size:17px;line-height:1.6;color:#e4eef8;margin:0 0 22px;">${formatText(h.text, '#ffffff')}</div>` : ''}
+  ${h.button ? btn(h.button.url, h.button.label) : ''}
+</td></tr>`;
+}
+
+// One item of "Happening soon" (or of an appeal's body): a flyer (image + caption), a card
+// (title/text/buttons), a short note, or a centered button ({ "button": { "label", "url" } }).
 async function eventItem(item, i, opts) {
   const what = `Event ${i + 1}`;
   if (!item || typeof item !== 'object') fail(`${what} isn't understood: ${JSON.stringify(item).slice(0, 80)}`);
+  if (item.button) return `<div style="text-align:center;margin:6px 0 24px;">${btn(item.button.url, item.button.label)}</div>`;
   if (item.title) return cardItem(item, opts, what);
   if (item.image) {
     if (!item.alt) opts.warnings.push(`${what} (${item.image}): no "alt" text (shown when images are blocked).`);
@@ -477,10 +492,25 @@ export async function build(weekPath, { mode = 'preview', upload } = {}) {
   const S = standing();
   const warnings = [];
   const opts = { ctx, mode, upload, warnings };
-  const sunday = await sundayFor(week);
+  // A one-off appeal (e.g. GivingTuesday): same look, its own banner and message, no weekly sections.
+  const appeal = week.kind === 'appeal';
+  if (appeal && mode === 'web') fail('Appeal emails are not published to the Weekly News page.');
+  const sunday = appeal ? { none: true, date: '(appeal: no schedule)' } : await sundayFor(week);
 
   const web = mode === 'web';
-  const rows = web ? [] : [header(S.links), hero(week, S)]; // the website page has its own header and banner
+  const rows = web ? [] : [header(S.links), appeal ? appealHero(week) : hero(week, S)]; // the website page has its own header and banner
+
+  if (appeal) {
+    const items = [];
+    for (const [i, e] of (week.body || []).entries()) items.push(await eventItem(e, i, opts));
+    rows.push(section(items.join(''), C.white));
+    rows.push(quoteBox(week.quote || S.quote));
+    rows.push(footer(S.links));
+    let html = page(rows);
+    if (!html.includes('*|UNSUB|*')) fail('The email has no unsubscribe link (*|UNSUB|*). Mailchimp requires one.');
+    if (mode === 'preview') html = await embedForPreview(html, week);
+    return { html, week, sunday, warnings, dir };
+  }
 
   const events = week.events || [];
   if (events.length) {
