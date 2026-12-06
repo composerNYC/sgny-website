@@ -2253,6 +2253,13 @@
         "isBook": true
       },
       {
+        "href": "/catalog/books/jussara-korngold/those-who-said-yes",
+        "text": "Those Who Said Yes",
+        "cover": "/uploads/2026/12/those-who-said-yes.jpg",
+        "price": "US$18.00",
+        "isBook": true
+      },
+      {
         "href": "/catalog/books/jussara-korngold/inner-transformation",
         "text": "Inner Transformation",
         "cover": "/uploads/2024/08/inner-transformation.jpg",
@@ -3078,6 +3085,21 @@
     "amount": "12.99",
     "synopsis": "In The Prism of Grief, Jussara Pretti Korngold invites you to look at your sorrow through a different lens. Drawing on the profound insights of transcendental psychology and a spiritual perspective, this book traces the \"colors\" of loss—from the blue shadows of childhood to the silvering of maturity. This is not a book about \"getting over\" loss; it is an active healing itinerary for the metamorphosis that occurs when we move through it. It guides the soul from the fragmentation of the self toward a state of Reintegrated Light—a place where every shadow of your history is woven into a new, brilliant whole. Discover how the fissures in your life are exactly where the strength of wisdom is meant to take root. Learn that the \"cracks\" left by loss are not signs of permanent damage, but the very places where your inner light becomes most visible. What remains at the end of the journey is not a return to who you were before, but the emergence of a soul that is stronger for having been broken.",
     "blurb": "In The Prism of Grief, Jussara Pretti Korngold invites you to look at your sorrow through a different lens. Drawing on the profound insights of transcendental psychology and a spiritual perspective, this book traces the \"colors\" of loss."
+  },
+  {
+    "path": "/catalog/books/jussara-korngold/those-who-said-yes",
+    "title": "Those Who Said Yes: Companions for the Long Walk",
+    "type": "book",
+    "author": "jussara-korngold",
+    "authorName": "Jussara Korngold",
+    "slug": "those-who-said-yes",
+    "cover": "/uploads/2026/12/those-who-said-yes.jpg",
+    "price": "US$18.00",
+    "format": "paperback",
+    "forSale": true,
+    "amount": "18.00",
+    "synopsis": "Some paths are not walked for applause. They are walked because something within us says yes. This book is for those who carry an ideal. For those who have chosen, however quietly, however imperfectly, to keep walking, even when the path is uncertain, the cost is high, and the outcome is unknown. Across centuries and circumstances, these are the lives of ordinary humans who faced extraordinary moments and made a choice that changed not only their story, but ours. May their struggles and their faithfulness remind you that you are not alone, and that the yes that keeps walking can transform more than we know.",
+    "blurb": "Some paths are not walked for applause. They are walked because something within us says yes. The lives of ordinary people who faced extraordinary moments and chose to keep walking."
   },
   {
     "path": "/catalog/books/jussara-korngold/inner-transformation",
