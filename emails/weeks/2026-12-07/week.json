@@ -1,0 +1,67 @@
+{
+  "subject": "🔵 Weekly Schedule (December 7, 2026)",
+  "previewText": "Please take a look at our schedule for this week (December 7, 2026)",
+  "events": [
+    {
+      "image": "gustavo-silveira-reincarnation.jpg",
+      "alt": "Spiritism Talk Series: Reincarnation and Rebirth: Jesus's Dialogue with Nicodemus, by Gustavo Silveira, December 12, 11:00am EST, live on Facebook and YouTube",
+      "link": "https://www.youtube.com/channel/UCr13BgBoKaMxB8267fBmjOw",
+      "caption": "<strong>Reincarnation and Rebirth: Jesus's Dialogue with Nicodemus</strong> · Gustavo Silveira\nSaturday, December 12 · 11:00am EST · Live on <a href=\"https://www.facebook.com/USSFederation\">Facebook</a> and <a href=\"https://www.youtube.com/channel/UCr13BgBoKaMxB8267fBmjOw\">YouTube</a>"
+    }
+  ],
+  "books": [
+    {
+      "title": "Those Who Said Yes",
+      "by": "Jussara Pretti Korngold",
+      "text": "<strong>New!</strong> Companions for the Long Walk: the lives of ordinary people who faced extraordinary moments and chose to keep walking.",
+      "image": "those-who-said-yes.jpg",
+      "link": "https://sgny.org/catalog/books/jussara-korngold/those-who-said-yes/"
+    },
+    "posthumous-works"
+  ],
+  "more": [
+    {
+      "label": "Spiritist books",
+      "title": "Buy books, help SGNY",
+      "text": "Shop at <a href=\"https://spiritistbooks.us\">spiritistbooks.us</a> with our code <strong>SGNY10</strong>: you get 10% off, and 30% of your purchase comes back to SGNY.",
+      "image": "ussf-40-for-the-win.jpg",
+      "buttons": [
+        {
+          "label": "Shop now",
+          "url": "https://spiritistbooks.us"
+        }
+      ]
+    },
+    "revue-spirite",
+    "learning-platform",
+    "podcast",
+    "be-my-hope"
+  ],
+  "videos": [
+    {
+      "title": "Sex and Destiny: Part One, Chapter 2",
+      "url": "https://www.youtube.com/watch?v=5Na4pv0cqNY"
+    },
+    {
+      "title": "The Spirits' Book: Prolegomena, God and Infinity",
+      "url": "https://www.youtube.com/watch?v=mqKaNlL4NFU"
+    }
+  ],
+  "uploaded": {
+    "gustavo-silveira-reincarnation.jpg:165039": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/1f3a260c-c2ae-7f95-5dfe-c85b2f7e7ee6.jpg",
+      "width": 520
+    },
+    "those-who-said-yes.jpg:400414": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/fe1314d8-11e3-1ab0-4f00-7ee821ed2324.jpg",
+      "width": 520
+    },
+    "ussf-40-for-the-win.jpg:137756": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/46851f8a-25d9-c654-ac61-f196e8327feb.jpg",
+      "width": 520
+    }
+  },
+  "closed": {
+    "Wednesday": "<strong>Book Club is on a break.</strong> It returns on Wednesday, January 6."
+  }
+}

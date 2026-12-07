@@ -516,7 +516,9 @@ export async function build(weekPath, { mode = 'preview', upload } = {}) {
   if (events.length) {
     const items = [];
     for (const [i, e] of events.entries()) items.push(await eventItem(e, i, opts));
-    rows.push(section(`${eyebrow('Happening soon')}${h2('Upcoming events')}<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>${items.join('')}`));
+    // A week can rename this section (e.g. for a promotion that isn't an event): "eventsHeading": { "label", "title" }.
+    const head = week.eventsHeading || {};
+    rows.push(section(`${eyebrow(head.label || 'Happening soon')}${h2(head.title || 'Upcoming events')}<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>${items.join('')}`));
   }
 
   const books = (week.books || []).map((b) => lookup('books', b, S));
@@ -689,6 +691,7 @@ export function nextWeek(subject) {
   };
   const week = { subject };
   if (prev.previewText) week.previewText = prev.previewText.replace(/\([^)]*\)/, `(${fmtDate(d)})`);
+  if (prev.eventsHeading) week.eventsHeading = prev.eventsHeading;
   week.events = (prev.events || []).flatMap(carry);
   week.books = (prev.books || []).flatMap(carry);
   week.more = (prev.more || []).flatMap(carry);

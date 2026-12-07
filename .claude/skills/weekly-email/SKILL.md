@@ -127,7 +127,7 @@ He's visual: put every options page and preview in front of him; never just desc
 }
 ```
 
-- `events` ("Happening soon", top to bottom). Three kinds:
+- `events` ("Happening soon", top to bottom). Three kinds (see below). If this week's items aren't events (e.g. a book promotion), rename the section with `"eventsHeading": { "label": "Support SGNY", "title": "Buy books, help our center" }`; `next` carries it over, so remove it when real events come back.
   - **Flyer**: `image` (a file in the week folder or a `https://` link), `alt` (required: a short description of what the image says), optional `link` (where a click goes) and `caption` (the key facts under the flyer: bold name, then date · time · place, then a link; this is what readers see if their email hides images, so add one to every important flyer). Pictures fill the 520px column; smaller ones show at their own size. Photos are resized, turned upright and converted (HEIC → JPEG) automatically.
   - **Card**: `title`, optional `label` (small gold line above the title, e.g. the date), `text`, `image`, `buttons` (`[{ "label", "url" }]`). Good for events without a flyer.
   - **Note**: `text` only, centered, e.g. a countdown line. Optional `align`, `size`.
