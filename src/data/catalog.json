@@ -2256,7 +2256,7 @@
         "href": "/catalog/books/jussara-korngold/those-who-said-yes",
         "text": "Those Who Said Yes",
         "cover": "/uploads/2026/12/those-who-said-yes.jpg",
-        "price": "US$18.00",
+        "price": "US$20.00",
         "isBook": true
       },
       {
@@ -3094,10 +3094,10 @@
     "authorName": "Jussara Korngold",
     "slug": "those-who-said-yes",
     "cover": "/uploads/2026/12/those-who-said-yes.jpg",
-    "price": "US$18.00",
+    "price": "US$20.00",
     "format": "paperback",
     "forSale": true,
-    "amount": "18.00",
+    "amount": "20.00",
     "synopsis": "Some paths are not walked for applause. They are walked because something within us says yes. This book is for those who carry an ideal. For those who have chosen, however quietly, however imperfectly, to keep walking, even when the path is uncertain, the cost is high, and the outcome is unknown. Across centuries and circumstances, these are the lives of ordinary humans who faced extraordinary moments and made a choice that changed not only their story, but ours. May their struggles and their faithfulness remind you that you are not alone, and that the yes that keeps walking can transform more than we know.",
     "blurb": "Some paths are not walked for applause. They are walked because something within us says yes. The lives of ordinary people who faced extraordinary moments and chose to keep walking."
   },
