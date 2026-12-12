@@ -2,6 +2,7 @@
 
 // Latest uploads from the SGNY channel (newest first). Full archive: youtube.com/@SpiritistGroupofNewYork
 export const channelVideos = [
+  { id: 'oc0PTuxR0Es', title: "God and Infinity, Proofs of God's Existence", date: "2026-12-12" },
   { id: '5Na4pv0cqNY', title: "Part One - Chapter 2", date: "2026-12-06" },
   { id: 'mqKaNlL4NFU', title: "Prolegomena, God and Infinity", date: "2026-12-04" },
   { id: 'ZudXknia_q0', title: "Introduction: Items XIV, XV, XVI and XVII", date: "2026-11-20" },
