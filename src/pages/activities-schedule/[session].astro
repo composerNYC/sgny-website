@@ -24,6 +24,8 @@ const modeLabel = { 'in-person': 'In person', online: 'Online', hybrid: 'In pers
         <span class="mb-text">{s.audience}</span>
       </div>
 
+      {s.notice && <p style="margin:1rem 0 0;padding:.75rem 1rem;border-radius:8px;background:#fff4e0;color:#7a4800;font-weight:600">{s.notice}</p>}
+
       {/* How to join */}
       <div class="join">
         {showZoom && (

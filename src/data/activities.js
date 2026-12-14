@@ -55,6 +55,8 @@ export const sessions = [
   {
     slug: 'wednesday-book-club', day: 'Wednesday', time: '7:00 – 8:00 PM',
     name: 'Book Club', mode: 'online', tags: [],
+    // A break: the note shows on the website until the "until" date (New York time), then disappears by itself.
+    pause: { until: '2027-01-06', note: 'On a break. Back on Wednesday, January 6.' },
     audience: 'Open to the public · no appointment needed',
     material: '“Arduous Ascension” by Divaldo Franco and Victor Hugo (spirit). The book is available for purchase at SGNY.',
     format: 'Reading and discussion.',
@@ -129,6 +131,12 @@ export const activities = [
   { name: 'Mediumship Meeting', audience: 'Prepared workers', icon: '🔆',
     desc: 'The mediumistic work of the group, carried out by prepared volunteers. Closed to the public.' },
 ];
+
+// A session on a break gets a "notice" until its return date (checked at build; the site rebuilds daily).
+{
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); // YYYY-MM-DD
+  for (const s of sessions) s.notice = s.pause && today < s.pause.until ? s.pause.note : '';
+}
 
 // Weekly schedule grouped by day (derived from sessions, order preserved).
 export const schedule = (() => {

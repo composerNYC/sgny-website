@@ -39,9 +39,10 @@ const restrictOf = (s) => {
                 <li>
                   <a class="sess" href={`/activities-schedule/${s.slug}`} data-slug={s.slug}
                      data-day={d.day} data-time={s.time}
-                     data-restrict={restrictOf(s)}>
+                     data-restrict={restrictOf(s)} data-paused={s.notice ? '' : undefined}>
                     <span class="t">{s.time}</span>
                     <span class="s">{s.name} <span class="arrow">→</span></span>
+                    {s.notice && <span class="s-note">{s.notice}</span>}
                     <span class="tags">
                       <span class={`tag ${s.mode !== 'in-person' ? 'tag-online' : ''}`}>{gridMode[s.mode]}</span>
                       {s.tags.map((tag) => <span class="tag">{tag}</span>)}
@@ -137,6 +138,7 @@ const restrictOf = (s) => {
         <p class="m-eyebrow">${esc(s.day)} &middot; ${esc(s.time)}</p>
         <h2 class="m-title">${esc(s.name)}</h2>
         <p class="m-aud"><span class="m-badge ${s.mode}">${modeLabel[s.mode]}</span> ${esc(s.audience)}</p>
+        ${s.notice ? `<p class="m-notice">${esc(s.notice)}</p>` : ''}
         ${join}${details}${notes}`;
     }
 
@@ -181,7 +183,7 @@ const restrictOf = (s) => {
     // Highlight the next upcoming session and advance it automatically as time passes.
     // All comparisons are done in New York time so it's correct for any visitor.
     function initUpcoming() {
-      const items = Array.from(document.querySelectorAll('.week-grid .sess'));
+      const items = Array.from(document.querySelectorAll('.week-grid .sess:not([data-paused])'));
       if (!items.length) return;
       const DOW = { Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6 };
 
@@ -272,6 +274,9 @@ const restrictOf = (s) => {
   .tag { font-family: var(--sans); font-size: .62rem; text-transform: uppercase; letter-spacing: .05em;
     font-weight: 600; background: var(--line); color: var(--ink-soft); padding: .12rem .45rem; border-radius: 6px; overflow-wrap: anywhere; }
   .tag-online { background: var(--accent-soft); color: var(--brand-dark); }
+  .m-notice { margin: -.4rem 0 1.1rem; padding: .6rem .8rem; border-radius: 8px; background: #fff4e0; color: #7a4800; font-weight: 600; }
+  .s-note { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: #9a5b00; line-height: 1.35; }
+  .sess[data-paused] .s { color: var(--ink-soft); }
   /* next upcoming session highlight */
   .sess.is-upcoming { position: relative; background: var(--accent-soft);
     outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
