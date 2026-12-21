@@ -279,6 +279,15 @@ async function eventItem(item, i, opts) {
   const what = `Event ${i + 1}`;
   if (!item || typeof item !== 'object') fail(`${what} isn't understood: ${JSON.stringify(item).slice(0, 80)}`);
   if (item.button) return `<div style="text-align:center;margin:6px 0 24px;">${btn(item.button.url, item.button.label)}</div>`;
+  // A grid of books, two per row: { "books": ["posthumous-works", { title, by, text, image, link }, ...] }
+  if (Array.isArray(item.books)) {
+    const S = standing();
+    const cells = [];
+    for (const [j, b] of item.books.entries()) cells.push(await bookCell(lookup('books', b, S), opts, `${what}, book ${j + 1}`));
+    const trs = [];
+    for (let j = 0; j < cells.length; j += 2) trs.push(`<tr>${cells[j]}${cells[j + 1] || '<td class="col" width="50%">&nbsp;</td>'}</tr>`);
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">${trs.map((r) => `${r}<tr><td colspan="2" style="height:22px;line-height:22px;font-size:0;">&nbsp;</td></tr>`).join('')}</table>`;
+  }
   if (item.title) return cardItem(item, opts, what);
   if (item.image) {
     if (!item.alt) opts.warnings.push(`${what} (${item.image}): no "alt" text (shown when images are blocked).`);

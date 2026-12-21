@@ -1,0 +1,110 @@
+{
+  "kind": "appeal",
+  "subject": "Happy Holidays from SGNY ✨",
+  "previewText": "Our holiday schedule, gift books, and a year-end thank you. We're closed December 22 to January 3.",
+  "hero": {
+    "eyebrow": "Season's greetings",
+    "title": "Happy Holidays to all!",
+    "text": "From all of us at the Spiritist Group of New York, we wish you and your loved ones a peaceful Christmas and a New Year filled with light, hope and love."
+  },
+  "body": [
+    {
+      "align": "left",
+      "text": "Dear friends,\n\nAs the year comes to a close, we give thanks for every one of you who joined us this year: in our study groups, prayer meetings and lectures, in person in Manhattan and online. Your presence is what makes SGNY a home for so many.\n\nMay this season remind us of the message of Jesus, to love one another, and may it bring comfort to everyone who is going through a difficult time."
+    },
+    {
+      "label": "Holiday schedule",
+      "title": "We're closed December 22 to January 3",
+      "text": "Our last activity of the year is on <strong>Monday, December 21</strong>. All activities, in person and online, return on <strong>Monday, January 4</strong>, and the Book Club returns on Wednesday, January 6.",
+      "buttons": [
+        {
+          "label": "See the full schedule",
+          "url": "https://sgny.org/activities-schedule"
+        }
+      ]
+    },
+    {
+      "label": "Latest class · The Mediums' Book",
+      "title": "The Loss and Suspension of Mediumship",
+      "text": "Missed yesterday's study group? Watch the full class on our YouTube channel.",
+      "buttons": [
+        {
+          "label": "Watch on YouTube",
+          "url": "https://www.youtube.com/watch?v=7IsKWirBgLw"
+        }
+      ]
+    },
+    {
+      "text": "<strong>Give the gift of a book</strong>",
+      "size": 24
+    },
+    {
+      "text": "Spiritist books make a meaningful gift for the holidays, for someone you love or for yourself.",
+      "size": 15
+    },
+    {
+      "books": [
+        {
+          "title": "Those Who Said Yes",
+          "by": "Jussara Pretti Korngold",
+          "text": "<strong>New!</strong> The lives of ordinary people who faced extraordinary moments and chose to keep walking.",
+          "image": "those-who-said-yes.jpg",
+          "link": "https://sgny.org/catalog/books/jussara-korngold/those-who-said-yes/"
+        },
+        "prism-of-grief",
+        "posthumous-works",
+        {
+          "title": "The Spirits' Book",
+          "by": "Allan Kardec",
+          "text": "Where it all began: the first book of the Spiritist Codification, in questions and answers.",
+          "image": "the-spirits-book.jpg",
+          "link": "https://sgny.org/catalog/books/allan-kardec/spirits-book/"
+        }
+      ]
+    },
+    {
+      "button": {
+        "label": "Browse our book catalog",
+        "url": "https://sgny.org/catalog/"
+      }
+    },
+    {
+      "label": "Year-end giving",
+      "title": "A year-end gift keeps our doors open",
+      "text": "Like Spiritism itself, all of our activities are always offered free of charge. Your donation helps with the costs of keeping our center open and our online meetings running in the new year.\n\nSGNY is a 501(c)(3) non-profit organization, so your gift is tax-deductible to the extent allowed by law, and gifts made by December 31 count for 2026. We will email you a receipt for your records.",
+      "buttons": [
+        {
+          "label": "Make a year-end gift",
+          "url": "https://sgny.org/donations/"
+        }
+      ]
+    },
+    {
+      "align": "left",
+      "text": "You can also give through <strong>Zelle</strong> to sab-books@sgny.org, or mail a check to Spiritist Group of New York, 939 Eighth Avenue, Suite 409, New York, NY 10019. If you give by Zelle or check, please include your name and email address so we can send your receipt.",
+      "size": 14
+    },
+    {
+      "align": "left",
+      "text": "Thank you for walking with us this year. Happy Holidays, and see you on January 4!\n\nWith love and gratitude,\n<strong>The Spiritist Group of New York</strong>"
+    },
+    {
+      "text": "<em>This is our last email of the year. Our next weekly email will arrive on Monday, January 4.</em>",
+      "size": 14
+    }
+  ],
+  "quote": {
+    "text": "Love one another, as I have loved you.",
+    "by": "Jesus · John 13:34"
+  },
+  "uploaded": {
+    "those-who-said-yes.jpg:400414": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/b1dc3b67-89d3-e294-b0fc-1eac39cf086d.jpg",
+      "width": 520
+    },
+    "the-spirits-book.jpg:12566": {
+      "url": "https://mcusercontent.com/b68e90a1f6237b2836846604b/images/dad17a88-239e-7491-ef00-67da27e1798a.jpg",
+      "width": 291
+    }
+  }
+}
