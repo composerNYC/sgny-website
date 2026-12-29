@@ -79,7 +79,8 @@ async function websiteSessions() {
 export async function sundayFor(week) {
   const d = subjectDate(week.subject);
   d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
-  const nth = Math.ceil(d.getDate() / 7);
+  const { sundaySlot } = await import(pathToFileURL(join(root, 'src/data/activities.js')).href);
+  const nth = sundaySlot ? sundaySlot(d.getFullYear(), d.getMonth() + 1, d.getDate()) : Math.ceil(d.getDate() / 7);
   const base = { date: fmtDate(d), shortDate: `${MONTHS[d.getMonth()]} ${d.getDate()}`, nth };
   if (week.closed?.Sunday) return { ...base, none: true, closed: week.closed.Sunday };
   if (week.sunday === 'none') return { ...base, none: true };
@@ -89,7 +90,7 @@ export async function sundayFor(week) {
   }
   const ord = ['', '1st', '2nd', '3rd', '4th'][nth];
   const session = ord && (await websiteSessions()).find((s) => s.day === 'Sunday' && s.tags.includes(`${ord} Sunday only`));
-  if (!session) fail(`${fmtDate(d)} is a 5th Sunday, which has no regular session. Ask what happens that day and set "sunday" in week.json ({"title": ..., "text": ...} or "none").`);
+  if (!session) fail(`${fmtDate(d)} has no regular session (a 5th Sunday, or before that month's order starts). Ask what happens that day and set "sunday" in week.json ({"title": ..., "text": ...} or "none").`);
   return { ...base, session };
 }
 

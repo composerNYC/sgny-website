@@ -84,6 +84,8 @@ export const sessions = [
   {
     slug: 'sunday-study-group-1', day: 'Sunday', time: '11:00 AM – 12:30 PM',
     name: 'Study Group: Sex and Destiny', mode: 'online', tags: ['1st Sunday only'],
+    // A one-time change: the note shows until the "until" date (New York time), then disappears by itself.
+    change: { until: '2027-02-01', note: 'In January: Sunday, January 10.' },
     audience: 'Open to the public',
     material: '“Sex and Destiny,” from the spirit André Luiz through the mediumship of Francisco C. Xavier.',
     format: 'Reading and discussion of Spiritism, held online.',
@@ -92,6 +94,7 @@ export const sessions = [
   {
     slug: 'sunday-study-group-2', day: 'Sunday', time: '11:00 AM – 12:30 PM',
     name: 'Study Group: The Gospel According to Spiritism', mode: 'online', tags: ['2nd Sunday only'],
+    change: { until: '2027-02-01', note: 'In January: Sunday, January 17.' },
     audience: 'Open to the public',
     material: '“The Gospel According to Spiritism” by Allan Kardec.',
     format: 'Reading and discussion of Spiritism, held online.',
@@ -100,6 +103,7 @@ export const sessions = [
   {
     slug: 'sunday-study-group-3', day: 'Sunday', time: '11:00 AM – 12:30 PM',
     name: 'Study Group: The Mediums’ Book', mode: 'online', tags: ['3rd Sunday only'],
+    change: { until: '2027-02-01', note: 'In January: Sunday, January 24.' },
     audience: 'Open to the public',
     material: '“The Mediums’ Book” by Allan Kardec.',
     format: 'Reading and discussion of Spiritism, held online.',
@@ -108,6 +112,7 @@ export const sessions = [
   {
     slug: 'sunday-qa', day: 'Sunday', time: '11:00 AM – 12:30 PM',
     name: 'Questions & Answers', mode: 'online', tags: ['4th Sunday only'],
+    change: { until: '2027-02-01', note: 'In January: Sunday, January 31.' },
     audience: 'Open to the public',
     format: 'An informal session, held online, where everyone is welcome to ask anything about Spiritism.',
     notes: ['Held on the fourth Sunday of each month.'],
@@ -132,11 +137,21 @@ export const activities = [
     desc: 'The mediumistic work of the group, carried out by prepared volunteers. Closed to the public.' },
 ];
 
-// A session on a break gets a "notice" until its return date (checked at build; the site rebuilds daily).
+// A session on a break (pause) or with a one-time change gets a "notice" until that date (checked at build; the site rebuilds daily).
 {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); // YYYY-MM-DD
-  for (const s of sessions) s.notice = s.pause && today < s.pause.until ? s.pause.note : '';
+  for (const s of sessions) {
+    s.paused = Boolean(s.pause && today < s.pause.until);
+    const live = [s.pause, s.change].filter((x) => x && today < x.until);
+    s.notice = live.map((x) => x.note).join(' ');
+  }
 }
+
+// Months whose Sunday order starts late (e.g. the 1st Sunday was a holiday closing): { 'YYYY-MM': weeks }.
+// January 2027: SGNY reopened on Jan 4, so Jan 10 counts as the 1st Sunday, Jan 17 the 2nd, and so on.
+export const sundayShift = { '2027-01': 1 };
+// Which rotation slot (1-4) a Sunday falls in, after any shift; 0 or 5 means no regular session.
+export const sundaySlot = (y, m, day) => Math.ceil(day / 7) - (sundayShift[`${y}-${String(m).padStart(2, '0')}`] || 0);
 
 // Weekly schedule grouped by day (derived from sessions, order preserved).
 export const schedule = (() => {

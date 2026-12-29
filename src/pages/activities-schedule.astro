@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { activities, schedule, sessions, zoom, location } from '../data/activities.js';
+import { activities, schedule, sessions, zoom, location, sundayShift } from '../data/activities.js';
 const gridMode = { 'in-person': 'In person', online: 'Online', hybrid: 'Hybrid' };
 // Encode the Zoom details so they are NOT in the page source / search indexes as
 // plain text. They are decoded in-browser only when a visitor opens a session.
@@ -30,7 +30,7 @@ const restrictOf = (s) => {
   <section class="block">
     <div class="container">
       <div class="section-head"><p class="eyebrow">This week</p><h2>Weekly schedule</h2></div>
-      <div class="week-grid">
+      <div class="week-grid" data-shift={JSON.stringify(sundayShift)}>
         {schedule.map((d) => (
           <div class="day-card">
             <h3>{d.day}</h3>
@@ -39,7 +39,7 @@ const restrictOf = (s) => {
                 <li>
                   <a class="sess" href={`/activities-schedule/${s.slug}`} data-slug={s.slug}
                      data-day={d.day} data-time={s.time}
-                     data-restrict={restrictOf(s)} data-paused={s.notice ? '' : undefined}>
+                     data-restrict={restrictOf(s)} data-paused={s.paused ? '' : undefined}>
                     <span class="t">{s.time}</span>
                     <span class="s">{s.name} <span class="arrow">→</span></span>
                     {s.notice && <span class="s-note">{s.notice}</span>}
@@ -216,8 +216,11 @@ const restrictOf = (s) => {
       const todayDow = DOW[p.weekday];
       const nowMin = (+p.hour % 24) * 60 + (+p.minute);
       const Y = +p.year, M = +p.month, D = +p.day;
-      // Nth occurrence of a weekday in the month, by day-of-month range (1st: 1-7, 2nd: 8-14, ...).
-      const isNth = (n, dayOfMonth) => dayOfMonth > (n - 1) * 7 && dayOfMonth <= n * 7;
+      // Nth occurrence of a weekday in the month, by day-of-month range (1st: 1-7, 2nd: 8-14, ...),
+      // minus that month's shift.
+      // Months whose Sunday order starts a week late (from the website data), e.g. { "2027-01": 1 }.
+      let shift = {};
+      try { shift = JSON.parse(document.querySelector('.week-grid')?.dataset.shift || '{}'); } catch (e) {}
 
       let best = null;
       for (const el of items) {
@@ -232,7 +235,8 @@ const restrictOf = (s) => {
           let guard = 0;
           while (guard++ < 10) {
             const occ = new Date(Date.UTC(Y, M - 1, D + daysAhead));
-            if (isNth(n, occ.getUTCDate())) break;
+            const key = `${occ.getUTCFullYear()}-${String(occ.getUTCMonth() + 1).padStart(2, '0')}`;
+            if (Math.ceil(occ.getUTCDate() / 7) - (shift[key] || 0) === n) break;
             daysAhead += 7;
           }
         }
