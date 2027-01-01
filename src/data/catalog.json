@@ -2404,6 +2404,13 @@
         "isBook": true
       },
       {
+        "href": "/catalog/books/leon-denis/celtic-genius-and-the-invisible-world",
+        "text": "The Celtic Genius and the Invisible World",
+        "cover": "/uploads/2027/01/celtic-genius-and-the-invisible-world.jpg",
+        "price": "US$15.00",
+        "isBook": true
+      },
+      {
         "href": "/catalog/books/leon-denis/big-enigma-god-and-universe",
         "text": "The Big Enigma",
         "cover": "/uploads/2020/01/big-enigma-god-and-universe.png",
@@ -2486,6 +2493,21 @@
     "amount": "13.99",
     "synopsis": "Born among the humble, Joan endured injustice, betrayal, and an early martyrdom—yet her light still shines across the centuries. Warrior and peacemaker, visionary and saint, she united hearts and transformed nations. Canonized in 1920 before thousands in Rome, Joan continues to inspire believers and seekers alike. Admirers such as Alexandre Dumas, Louis Pasteur, and Sir Arthur Conan Doyle recognized in her the mark of divine mission—the spark that ended a century of war and awakened faith in countless souls. Her love, her charity, her unshakable faith—these remain her eternal legacy. Publisher: United States Spiritist Council (USSC). Publication Date: December 12, 2025. Language: English. Number of pages: 340. ISBN(10): 1948109476. ISBN(13): 978-1948109475.",
     "blurb": "Born among the humble, Joan endured injustice, betrayal, and an early martyrdom—yet her light still shines across the centuries. Warrior and peacemaker, visionary and saint, she united hearts and transformed nations. Canonized in 1920 before t"
+  },
+  {
+    "path": "/catalog/books/leon-denis/celtic-genius-and-the-invisible-world",
+    "title": "The Celtic Genius and the Invisible World",
+    "type": "book",
+    "author": "leon-denis",
+    "authorName": "Léon Denis",
+    "slug": "celtic-genius-and-the-invisible-world",
+    "cover": "/uploads/2027/01/celtic-genius-and-the-invisible-world.jpg",
+    "price": "US$15.00",
+    "format": "Paperback",
+    "forSale": true,
+    "amount": "15.00",
+    "synopsis": "A hundred years ago, Léon Denis looked to the druids and found the future. Completed in the last months of his life, The Celtic Genius and the Invisible World is Léon Denis’s final book and one of his most personal. Journeying through Ireland, Wales, Scotland, Brittany, Auvergne and Lorraine, he retraces the story of the Celtic peoples, from the wars of the Gauls and the sacrifice of Vercingetorix to Joan of Arc, whom he calls “a Celtic soul.” At the heart of the book is the teaching of the druids: the immortality of the soul, successive lives, the ascent of the spirit through the circles of existence, and communion with those who have gone before. Denis shows how closely this ancient wisdom anticipated the truths that Spiritism would confirm many centuries later. The final part opens the door to the invisible world itself, with messages received in Denis’s séances in 1926, signed by Allan Kardec, Jules Michelet and Joan of Arc, on the Celtic heritage and humanity’s spiritual future. Published in 1927, the year of the author’s death, the book appears here in a new translation from the original French.",
+    "blurb": "A hundred years ago, Léon Denis looked to the druids and found the future. His final book, in a new centennial translation from the original French."
   },
   {
     "path": "/catalog/books/leon-denis/big-enigma-god-and-universe",
