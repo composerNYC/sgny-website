@@ -540,7 +540,6 @@ export async function build(weekPath, { mode = 'preview', upload } = {}) {
     rows.push(section(`
   ${eyebrow('From our catalog', C.gold, 'center')}
   ${h2('New in English', 'center')}
-  ${para('Published and distributed at cost by the Spiritist Alliance for Books.', 'text-align:center;')}
   <div style="height:12px;line-height:12px;font-size:0;">&nbsp;</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${tableRows.join('')}</table>`, C.white));
   }
