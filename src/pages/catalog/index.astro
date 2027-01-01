@@ -10,12 +10,12 @@ for (const b of entries) if (byAuthor.has(b.author)) byAuthor.get(b.author).book
 const groups = [...byAuthor.values()].filter((g) => g.books.length);
 const total = books.length;
 ---
-<Base title="Book Catalog" description="Spiritist books in English, published and distributed at cost by the Spiritist Alliance Books program.">
+<Base title="Book Catalog" description="Spiritist books in English, published and distributed by the Spiritist Alliance Books program.">
   <section class="hero" style="padding-block:clamp(2.5rem,6vw,4rem)">
     <div class="container">
       <p class="eyebrow" style="color:#e9c878">Spiritist Alliance Books</p>
       <h1>Book Catalog</h1>
-      <p>{total} Spiritist titles in English, distributed at cost. Browse by author below — or
+      <p>{total} Spiritist titles in English. Browse by author below — or
         browse our free Virtual Library for the complete works of Chico Xavier and Allan Kardec.</p>
       <div class="catalog-search">
         <span class="catalog-search-icon" aria-hidden="true">🔍</span>
